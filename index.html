@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>marlmakeup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="marlmakeup – soft, everyday glam with a gentle touch.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #fff7fb;
+      --bg-card: #ffe9f4;
+      --accent: #f4b6cf;
+      --accent-dark: #e78db2;
+      --text-main: #35252b;
+      --text-muted: #7a5a66;
+      --border-soft: #f9d6e6;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.05);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #ffe4f4 0, #fff7fb 40%, #ffffff 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(255,247,251,0.8);
+      border-bottom: 1px solid rgba(249,214,230,0.6);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--accent-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.15rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent);
+      background: #ffffffaa;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      cursor: pointer;
+      transition: all 0.2s ease-out;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 18px rgba(244, 182, 207, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(244,182,207,0.15);
+      border: 1px solid rgba(244,182,207,0.4);
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+      margin-bottom: 1rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 4vw, 3.1rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span {
+      color: var(--accent-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 28rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(120deg, var(--accent), var(--accent-dark));
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(244, 182, 207, 0.67);
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(231, 141, 178, 0.6);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(244,182,207,0.7);
+      background: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease-out;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note span {
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .hero-card {
+      background: rgba(255,233,244,0.9);
+      border-radius: 26px;
+      padding: 1.6rem 1.6rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.9) 0, transparent 50%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .swatch {
+      width: 40px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .swatch:nth-child(1) { background: #f8c2c2; }
+    .swatch:nth-child(2) { background: #f3a6b6; }
+    .swatch:nth-child(3) { background: #f5b7a1; }
+    .swatch:nth-child(4) { background: #e5a1c3; }
+
+    .hero-card-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.9);
+      border: 1px dashed rgba(244,182,207,0.7);
+      font-size: 0.75rem;
+    }
+
+    /* Section generic */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin: 0 auto;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .about-pill {
+      font-size: 0.8rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 22px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-card span {
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.2rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-dark);
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .btn-product {
+      margin-top: 0.6rem;
+      align-self: flex-start;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: rgba(244,182,207,0.16);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease-out;
+    }
+
+    .btn-product:hover {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 10px 22px rgba(244, 182, 207, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* Looks */
+    .looks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .look-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .look-image {
+      height: 170px;
+      background: linear-gradient(135deg, #ffd3e0, #f7c0ff);
+    }
+
+    .look-body {
+      padding: 0.9rem 1rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .look-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    /* Contact / footer */
+    .contact-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 1.6rem 1.4rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-row a {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    footer {
+      padding: 1.8rem 0 2.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer span {
+      font-weight: 500;
+      color: var(--accent-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+      .product-grid,
+      .looks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 2.3rem;
+      }
+      section {
+        padding: 2.4rem 0;
+      }
+      .product-grid,
+      .looks-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .about-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header>
+      <div class="container nav">
+        <div class="logo">marl<span>makeup</span></div>
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+          <a href="#looks">Looks</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Gift this site 💌
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <div class="badge-dot"></div>
+            soft glam • everyday glow
+          </div>
+          <h1 class="hero-title">
+            Welcome to <span>marlmakeup</span>
+          </h1>
+          <p class="hero-subtitle">
+            A dreamy corner for soft, effortless beauty. Curated looks, gentle tones, and makeup that feels like you – just a little more magical.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+              Explore favorites
+            </button>
+            <button class="btn-ghost" onclick="document.getElementById('looks').scrollIntoView({behavior:'smooth'})">
+              View signature looks
+            </button>
+          </div>
+          <p class="hero-note">
+            Made with ♥ as a gift for <span>you</span>. Fully customizable later – colors, products, everything.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-tag">Featured edit</div>
+          <div class="hero-card-title">Pale Rosé Glow Set</div>
+          <div class="swatch-row">
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+          </div>
+          <p class="hero-card-text">
+            A soft mix of blush pinks and muted mauves – perfect for everyday glam or a gentle night-out look.
+          </p>
+          <div class="hero-card-footer">
+            <div>3-piece bundle · cruelty-free</div>
+            <div class="hero-pill">Replace this with a real product later ✨</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">About the brand</div>
+          <h2 class="section-title">Soft, simple, and a little bit dreamy</h2>
+          <p class="section-subtitle">
+            marlmakeup is all about gentle colors, easy routines, and feeling like the softest version of yourself –
+            without 50 complicated steps.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              This site is a starting point: a cozy home for your future lip oils, blushes, palettes and all the looks
+              you’ll create. Everything here can be renamed, reshaped, and recolored to match your real products.
+            </p>
+            <p>
+              Whether it becomes a real brand or stays as a cute personal project, it’s designed to feel calm,
+              minimal, and easy to browse.
+            </p>
+            <div class="about-highlights">
+              <div class="about-pill">Pale pink aesthetic</div>
+              <div class="about-pill">Customizable product cards</div>
+              <div class="about-pill">Mobile-friendly layout</div>
+              <div class="about-pill">Perfect for a gift 💗</div>
+            </div>
+          </div>
+          <div class="about-card">
+            <span>How to customize later:</span><br><br>
+            • Change names & descriptions of products.<br>
+            • Replace the “look” blocks with your own photos.<br>
+            • Add links to Instagram, TikTok, or a real shop.<br><br>
+            All of that can be done by editing this single <code>index.html</code> file.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Curated picks</div>
+          <h2 class="section-title">Everyday soft glam staples</h2>
+          <p class="section-subtitle">
+            Placeholder products you can rename later to match your real collection.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-tag">Lip tint</div>
+            <div class="product-name">Cloud Kiss Tint</div>
+            <p class="product-desc">
+              A sheer rosy flush that makes your lips look naturally soft and just-bitten.
+            </p>
+            <div class="product-meta">
+              <span class="price">€18</span>
+              <span>3 gentle shades</span>
+            </div>
+            <button class="btn-product">View shades</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-tag">Blush</div>
+            <div class="product-name">Soft Bloom Cheeks</div>
+            <p class="product-desc">
+              Creamy blush for that “I just walked in the cold air” kind of glow – no harsh lines.
+            </p>
+            <div class="product-meta">
+              <span class="price">€22</span>
+              <span>dewy finish</span>
+            </div>
+            <button class="btn-product">See how it looks</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-tag">Eyes</div>
+            <div class="product-name">Pastel Daydream Palette</div>
+            <p class="product-desc">
+              Soft mauves, peaches, and champagne shimmers for simple, dreamy eye looks.
+            </p>
+            <div class="product-meta">
+              <span class="price">€29</span>
+              <span>9-pan palette</span>
+            </div>
+            <button class="btn-product">View swatches</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOKS -->
+    <section id="looks">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Soft looks</div>
+          <h2 class="section-title">Signature marlmakeup moods</h2>
+          <p class="section-subtitle">
+            Swap these placeholders with your own selfies, client looks, or campaign images later on.
+          </p>
+        </div>
+
+        <div class="looks-grid">
+          <article class="look-card">
+            <div class="look-image"></div>
+            <div class="look-body">
+              <div class="look-title">Blush Morning</div>
+              Soft blush, glossy lips, and a barely-there shimmer on the lids – perfect for coffee runs and lectures.
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-image" style="background: linear-gradient(135deg, #ffd6e6, #fcd4ff);"></div>
+            <div class="look-body">
+              <div class="look-title">Pastel Sunset</div>
+              A gentle wash of peach and pink across the eyes, with a little highlight on the cheeks.
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-image" style="background: linear-gradient(135deg, #fbd1da, #f8b7cd);"></div>
+            <div class="look-body">
+              <div class="look-title">Soft Night Out</div>
+              Slightly deeper mauves, a soft wing, and glossy lips – still gentle, just a bit more drama.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Stay in touch</div>
+          <h2 class="section-title">Turn this into a real brand</h2>
+          <p class="section-subtitle">
+            Add your real contact details so people can reach you, order products, or follow your makeup journey.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <p>
+            Below are just placeholders – when you’re ready, replace them with your own email, Instagram, or TikTok.
+          </p>
+          <div class="contact-row">
+            <div>Email: <a href="mailto:hello@marlmakeup.com">hello@marlmakeup.com</a></div>
+            <div>Instagram: <a href="https://instagram.com/" target="_blank">@marlmakeup</a></div>
+            <div>TikTok: <a href="https://www.tiktok.com/" target="_blank">@marlmakeup</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      Made with <span>♥</span> for marlmakeup · This starter site is fully editable – just open <code>index.html</code> and make it yours.
+    </footer>
+  </div>
+
+  <script>
+    // (Optional) smooth-scroll for nav links on older browsers
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
